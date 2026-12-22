@@ -214,6 +214,7 @@ function pick(index, keyboard) {
   if (screen !== "dialogue" || !visibleOptions[index] || busy) return;
   busy = true;
   run = answerQuestion(run, visibleOptions[index]);
+  playGameSound(run.status === "success" ? SOUND_EFFECTS.sessionWon : SOUND_EFFECTS.choice);
   updateScene();
   if (run.status === "playing") showDialogue(keyboard);
   else showResult();
@@ -221,6 +222,7 @@ function pick(index, keyboard) {
 }
 
 function showLetter() {
+  playGameSound(SOUND_EFFECTS.fanfare);
   const [title,...paragraphs] = GAME.birthdayLetter;
   byId("letter-title").textContent = title;
   byId("letter-body").replaceChildren(...paragraphs.map(text => {

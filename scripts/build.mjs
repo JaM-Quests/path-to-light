@@ -10,6 +10,7 @@ const entries = {
   ENGINE: "src/engine.js",
   CANVAS: "src/canvas-3d.js",
   ROOM: "src/room.js",
+  SOUND: "src/sound.js",
   GAME: "src/game.js"
 };
 

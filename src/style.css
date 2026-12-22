@@ -159,7 +159,7 @@ p, h1, h2 { margin: 0; }
   padding-left: 10px;
   border-left: 3px solid #a47791;
   color: #f1e2e8;
-  font-size: clamp(1.05rem, 2.55vw, 1.35rem);
+  font-size: clamp(1.15rem, 2.8vw, 1.5rem);
   font-weight: 650;
   line-height: 1.35;
 }
