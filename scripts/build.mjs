@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
+import { renderSoundEffects } from "./sound-clips.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (file) => readFile(new URL(file, root), "utf8");
@@ -34,6 +35,7 @@ const { version } = JSON.parse(packageJson);
 const replacements = new Map([
   ...sources,
   ["VERSION", version],
+  ["SOUND_EFFECTS", JSON.stringify(renderSoundEffects())],
   ["VENDOR", "/*\n" + license + "\n*/\n" + bundle.outputFiles[0].text]
 ]);
 
