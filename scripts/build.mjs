@@ -15,10 +15,11 @@ const entries = {
   GAME: "src/game.js"
 };
 
-const [template, packageJson, license, bundle, sources] = await Promise.all([
+const [template, packageJson, license, roomArtwork, bundle, sources] = await Promise.all([
   read("src/page.html"),
   read("package.json"),
   read("node_modules/three/LICENSE"),
+  readFile(new URL("src/approved-room.webp", root)),
   build({
     entryPoints: [new URL("src/three-runtime.js", root).pathname],
     bundle: true,
@@ -35,6 +36,7 @@ const { version } = JSON.parse(packageJson);
 const replacements = new Map([
   ...sources,
   ["VERSION", version],
+  ["ROOM_ARTWORK", JSON.stringify("data:image/webp;base64," + roomArtwork.toString("base64"))],
   ["SOUND_EFFECTS", JSON.stringify(renderSoundEffects())],
   ["VENDOR", "/*\n" + license + "\n*/\n" + bundle.outputFiles[0].text]
 ]);

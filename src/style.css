@@ -176,6 +176,41 @@ p, h1, h2 { margin: 0; }
 }
 .room, .vignette { position: absolute; inset: 0; }
 .room canvas { display: block; width: 100%; height: 100%; }
+.room-photo, .room-animation { position: absolute; inset: 0; }
+.room-photo {
+  display: grid;
+  place-items: end center;
+  container-type: size;
+  isolation: isolate;
+  overflow: hidden;
+}
+.room-photo::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  background: var(--room-artwork) center / cover no-repeat;
+  filter: blur(18px) brightness(.66);
+}
+.room-photo-frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  width: min(100cqw, 133.333cqh);
+}
+.room-photo-image { display: block; width: 100%; height: auto; }
+.room-photo[data-sunlit="true"] .room-photo-image { filter: brightness(1.08) sepia(.07); }
+.room-photo-aura {
+  position: absolute;
+  inset: -3% 12% 38%;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--aura-first) 28%, var(--aura-second) 72%);
+  mix-blend-mode: color;
+  mask-image: radial-gradient(ellipse at 50% 44%, transparent 13%, #000 34% 50%, transparent 72%);
+  opacity: .9;
+}
+@container (min-aspect-ratio: 3/2) {
+  .room-photo-frame { mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent); }
+}
 .vignette {
   pointer-events: none;
   background:

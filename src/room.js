@@ -40,6 +40,47 @@ function panorama(morning) {
 }
 
 function createRoom(element) {
+  const photo = element.querySelector(".room-photo");
+  const image = photo.querySelector(".room-photo-image");
+  const tint = photo.querySelector(".room-photo-aura");
+  const animation = element.querySelector(".room-animation");
+  let hasArtwork = true;
+  let animatedRoom;
+  let view;
+
+  image.addEventListener("error", () => {
+    hasArtwork = false;
+    if (view) update(view);
+  });
+  image.src = ROOM_ARTWORK;
+  photo.style.setProperty("--room-artwork", 'url("' + ROOM_ARTWORK + '")');
+
+  function update(next) {
+    view = next;
+    const heartMoment = next.session === "heart" && (next.props === "embrace" || next.mood === "success");
+    const useAnimation = !hasArtwork || heartMoment || next.mood === "birthday";
+    photo.hidden = useAnimation;
+    animation.hidden = !useAnimation;
+    if (useAnimation) {
+      animatedRoom ??= createAnimatedRoom(animation);
+      animatedRoom.update(next);
+      return;
+    }
+
+    const [first, second] = next.aura ?? [];
+    const primary = GAME.aura[first];
+    tint.hidden = !primary || (first === "violet" && !second);
+    if (primary) {
+      tint.style.setProperty("--aura-first", primary.color);
+      tint.style.setProperty("--aura-second", GAME.aura[second]?.color ?? primary.color);
+    }
+    photo.dataset.sunlit = String(next.mood === "success");
+  }
+
+  return { update };
+}
+
+function createAnimatedRoom(element) {
   if (!globalThis.SceneKit) return createStillRoom(element);
 
   const T = globalThis.SceneKit;
@@ -248,40 +289,40 @@ function createRoom(element) {
   scene.add(person);
   const torso = new T.Group();
   person.add(torso);
-  const torsoContour = [[.24,.75],[.33,.79],[.36,.91],[.36,1.16],[.407,1.39],[.37,1.51],[.23,1.57],[.161,1.61]];
+  const torsoContour = [[.24,.90],[.33,.94],[.36,1.005],[.36,1.16],[.407,1.39],[.37,1.51],[.23,1.57],[.161,1.61]];
   const upperBody = mesh(new T.LatheGeometry(torsoContour.map(([radius,y]) => new T.Vector2(radius,y)),36), sweater, [0,0,.24], torso);
   upperBody.scale.z = .71;
   cylinder([0,1.62,.26],.113,.13,.245,skin,torso);
   const collar = mesh(new T.TorusGeometry(.159,.019,8,36),hem,[0,1.594,.255],torso);
   collar.rotation.x = Math.PI / 2;
   collar.scale.y = .79;
-  ellipse([0,.808,.29],[.363,.144,.27],pants,person);
+  ellipse([0,.908,.29],[.363,.13,.27],pants,person);
 
   const restingArms = new T.Group();
   const holdingArms = new T.Group();
   torso.add(restingArms,holdingArms);
   for (const side of [-1,1]) {
-    const hip = [side*.18,.754,.42];
-    const knee = [side*.227,.571,.968];
-    const ankle = [side*.25,.19,.845];
-    between(hip,knee,.166,pants,person);
+    const hip = [side*.18,.92,.42];
+    const knee = [side*.227,.80,.968];
+    const ankle = [side*.25,.19,.921];
+    between(hip,knee,.143,pants,person);
     between(knee,ankle,.119,pants,person,1.02);
-    const foot = ellipse([side*.247,.142,.962],[.119,.092,.225],shoes,person);
+    const foot = ellipse([side*.247,.098,.962],[.119,.083,.225],shoes,person);
     foot.rotation.y = side*.11;
-    ellipse([side*.247,.089,.959],[.124,.039,.233],timber,person);
+    ellipse([side*.247,.051,.959],[.124,.04,.233],timber,person);
     const shoulder = [side*.352,1.403,.23];
     const elbow = [side*.468,.982,.39];
-    const wrist = [side*.297,.827,.812];
+    const wrist = [side*.297,.992,.812];
     const chestWrist = [side*.208,1.155,.73];
     between(shoulder,elbow,.103,sweater,restingArms);
     between(elbow,wrist,.084,sweater,restingArms);
     between(shoulder,[side*.49,1.055,.43],.105,sweater,holdingArms);
     between([side*.49,1.055,.43],chestWrist,.084,sweater,holdingArms);
-    between([side*.316,.829,.764],[side*.296,.826,.803],.074,hem,restingArms);
+    between([side*.316,.993,.764],[side*.296,.991,.803],.074,hem,restingArms);
     between([side*.24,1.147,.699],chestWrist,.071,hem,holdingArms);
-    const hand = ellipse([side*.29,.811,.873],[.064,.041,.092],skin,restingArms);
+    const hand = ellipse([side*.29,.978,.873],[.064,.041,.092],skin,restingArms);
     hand.rotation.y = side*.149;
-    ellipse([side*.245,.82,.863],[.028,.027,.039],skinLight,restingArms);
+    ellipse([side*.245,.987,.863],[.028,.027,.039],skinLight,restingArms);
     const raised = ellipse([side*.182,1.16,.785],[.062,.081,.038],skin,holdingArms);
     raised.rotation.z = side*.44;
   }
@@ -482,7 +523,7 @@ function createRoom(element) {
   let frameStart;
   function animate(now) {
     requestAnimationFrame(animate);
-    if (document.hidden || now - previous < 30) return;
+    if (element.hidden || document.hidden || now - previous < 30) return;
     previous = now;
     frameStart ??= now;
     const seconds = reduceMotion.matches ? 0 : (now-frameStart)/1000;

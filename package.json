@@ -1,6 +1,6 @@
 {
   "name": "path-to-light",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "private": true,
   "dependencies": {
     "three": "0.169.0",

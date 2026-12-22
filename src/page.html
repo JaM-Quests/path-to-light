@@ -30,7 +30,15 @@
     <p class="last-question" id="last-question" hidden></p>
 
     <section class="scene" id="scene" aria-label="Кабинет Елены от первого лица">
-      <div class="room" id="room" aria-hidden="true"></div>
+      <div class="room" id="room" aria-hidden="true">
+        <div class="room-photo">
+          <div class="room-photo-frame">
+            <img class="room-photo-image" alt="" width="1448" height="1086">
+            <div class="room-photo-aura" hidden></div>
+          </div>
+        </div>
+        <div class="room-animation" hidden></div>
+      </div>
       <div class="vignette" aria-hidden="true"></div>
       <div class="speech" id="speech" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden>
         <p id="patient-line"></p>
@@ -95,6 +103,7 @@
     /*STORY*/
     /*ENGINE*/
     /*CANVAS*/
+    const ROOM_ARTWORK = /*ROOM_ARTWORK*/;
     /*ROOM*/
     const SOUND_EFFECTS = /*SOUND_EFFECTS*/;
     /*SOUND*/
