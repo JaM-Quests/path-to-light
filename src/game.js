@@ -32,7 +32,6 @@ if (active < 0) active = 0;
 let run = null;
 let visibleOptions = [];
 let screen = "welcome";
-let startedHere = false;
 let busy = false;
 
 const sessionButtons = GAME.sessions.map((session,index) => {
@@ -86,7 +85,7 @@ function show(name) {
   lastQuestion.hidden = name !== "dialogue" && name !== "result";
 }
 
-function selectSession(index) {
+function selectSession(index, { showGreeting = false } = {}) {
   if (!isUnlocked(index)) return;
   active = index;
   run = null;
@@ -94,13 +93,14 @@ function selectSession(index) {
   speech.hidden = true;
   auraBadge.hidden = true;
   pausePanel.hidden = true;
-  const personalWelcome = !startedHere && completed.size === 0 && active === 0;
-  byId("welcome-title").textContent = personalWelcome ? "Елена, с днём рождения!" : GAME.sessions[active].title;
-  byId("welcome-copy").textContent = personalWelcome
+  const canResume = completed.size > 0 && completed.size < GAME.sessions.length;
+  const greetingButton = canResume ? "Продолжить игру" : "Начать игру";
+  byId("welcome-title").textContent = showGreeting ? "Елена, с днём рождения!" : GAME.sessions[active].title;
+  byId("welcome-copy").textContent = showGreeting
     ? "Три сеанса. В каждом у вас до десяти вопросов, чтобы помочь собеседнику найти свой ответ."
     : "У вас десять вопросов. Первый — «Ну как вы?»";
-  byId("welcome-superpower").hidden = !personalWelcome;
-  byId("start").textContent = personalWelcome ? "Начать игру" : "Начать сеанс";
+  byId("welcome-superpower").hidden = !showGreeting;
+  byId("start").textContent = showGreeting ? greetingButton : "Начать сеанс";
   sceneRoom.update({mood:"welcome", session:GAME.sessions[active].id, aura:[]});
   updateNavigation();
   show("welcome");
@@ -178,7 +178,6 @@ function showDialogue(focusFirst) {
 }
 
 function startSession() {
-  startedHere = true;
   run = sessionStart(GAME.sessions[active]);
   updateScene();
   showDialogue(false);
@@ -264,4 +263,4 @@ document.addEventListener("keydown", event => {
   }
 });
 
-selectSession(active);
+selectSession(active, { showGreeting: true });
