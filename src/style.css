@@ -263,6 +263,7 @@ p, h1, h2 { margin: 0; }
   letter-spacing: -.018em;
 }
 .panel p { color: var(--muted); font-size: 1rem; line-height: 1.52; }
+.welcome p + p { margin-top: 8px; }
 .primary, .secondary {
   display: inline-flex;
   justify-content: center;

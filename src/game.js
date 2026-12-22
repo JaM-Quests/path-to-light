@@ -99,6 +99,7 @@ function selectSession(index) {
   byId("welcome-copy").textContent = personalWelcome
     ? "Три сеанса. В каждом у вас до десяти вопросов, чтобы помочь собеседнику найти свой ответ."
     : "У вас десять вопросов. Первый — «Ну как вы?»";
+  byId("welcome-superpower").hidden = !personalWelcome;
   byId("start").textContent = personalWelcome ? "Начать игру" : "Начать сеанс";
   sceneRoom.update({mood:"welcome", session:GAME.sessions[active].id, aura:[]});
   updateNavigation();
