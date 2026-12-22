@@ -20,12 +20,14 @@ function sessionStart(session) {
 function optionsFor(run) {
   const beat = run.session.beats[run.step];
   if (!beat || run.status !== "playing" || run.pause) return [];
+  const detours = [...beat.detours, ...run.session.reserveDetours]
+    .filter(([question]) => !run.askedDetours.includes(question))
+    .slice(0, 2);
+
   return [
     { question: beat.serious[0], answer: beat.serious[1], advances: true },
     { question: beat.gentle[0], answer: beat.gentle[1], advances: true },
-    ...beat.detours
-      .filter(([question]) => !run.askedDetours.includes(question))
-      .map(([question, answer]) => ({ question, answer, advances: false }))
+    ...detours.map(([question, answer]) => ({ question, answer, advances: false }))
   ];
 }
 
@@ -42,7 +44,7 @@ function answerQuestion(run, option) {
     ...run,
     used,
     step,
-    askedDetours: option.advances ? [] : [...run.askedDetours, option.question],
+    askedDetours: option.advances ? run.askedDetours : [...run.askedDetours, option.question],
     status,
     question: option.question,
     answer: option.answer,
