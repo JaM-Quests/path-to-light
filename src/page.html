@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191622">
+  <meta name="description" content="Путь к свету. Три игровых разговора и поздравление для Елены.">
+  <title>Путь к свету</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <main class="game">
+    <header class="topbar">
+      <h1 class="wordmark"><span class="sun-mark" aria-hidden="true"></span>Путь к свету</h1>
+      <details class="legend" id="legend">
+        <summary>Цвета ауры</summary>
+        <div class="legend-card">
+          <ul id="legend-list"></ul>
+          <p>Иногда вокруг человека видны сразу несколько цветов.</p>
+        </div>
+      </details>
+    </header>
+
+    <nav class="sessions" id="sessions" aria-label="Сеансы"></nav>
+
+    <section class="scene" id="scene" aria-label="Кабинет Елены от первого лица">
+      <div class="room" id="room" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="speech" id="speech" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden>
+        <p id="patient-line"></p>
+      </div>
+      <div class="aura-badge" id="aura-badge" hidden>
+        <span class="aura-swatches" id="aura-swatches" aria-hidden="true"></span>
+        <span id="aura-label"></span>
+      </div>
+    </section>
+
+    <section class="welcome panel" id="welcome" aria-labelledby="welcome-title">
+      <div>
+        <h2 id="welcome-title">Елена, с днём рождения!</h2>
+        <p id="welcome-copy">Три сеанса. В каждом у вас до десяти вопросов, чтобы помочь собеседнику найти свой ответ.</p>
+      </div>
+      <button class="primary" type="button" id="start">Начать игру</button>
+    </section>
+
+    <section class="dialogue" id="dialogue" aria-label="Вопросы Елены" hidden>
+      <div class="dialogue-head">
+        <p class="last-question" id="last-question"></p>
+        <div class="turns">
+          <div class="turn-label" id="turn-label">Вопрос 1 из 10</div>
+          <div class="meter" id="meter" role="progressbar" aria-label="Задано вопросов" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"></div>
+        </div>
+      </div>
+      <div class="choices" id="choices" aria-label="Выберите следующий вопрос"></div>
+      <div class="pause panel" id="pause" hidden>
+        <p>Он обнимает сердце. В кабинете тихо.</p>
+        <button class="secondary" type="button" id="end-pause">Продолжить разговор</button>
+      </div>
+    </section>
+
+    <section class="result panel" id="result" aria-labelledby="result-title" tabindex="-1" hidden>
+      <div>
+        <h2 id="result-title"></h2>
+        <p class="result-line" id="result-line"></p>
+        <p class="epilogue" id="epilogue"></p>
+      </div>
+      <div class="result-buttons">
+        <button class="primary" type="button" id="continue"></button>
+        <button class="secondary" type="button" id="replay" hidden>Пройти ещё раз</button>
+      </div>
+    </section>
+
+    <section class="letter panel" id="letter" aria-labelledby="letter-title" tabindex="-1" hidden>
+      <div class="letter-text">
+        <h2 id="letter-title"></h2>
+        <div id="letter-body"></div>
+        <p class="signature">Иван</p>
+      </div>
+      <button class="secondary" type="button" id="back-to-sessions">К сеансам</button>
+    </section>
+
+    <noscript><p class="panel">Для игры нужно разрешить JavaScript в браузере.</p></noscript>
+  </main>
+
+  <script>/*VENDOR*/</script>
+  <script>
+    "use strict";
+    /*STORY*/
+    /*ENGINE*/
+    /*CANVAS*/
+    /*ROOM*/
+    /*GAME*/
+  </script>
+</body>
+</html>

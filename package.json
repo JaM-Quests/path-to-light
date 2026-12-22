@@ -1,0 +1,11 @@
+{
+  "name": "path-to-light",
+  "private": true,
+  "dependencies": {
+    "three": "0.169.0",
+    "esbuild": "0.24.2"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}
