@@ -218,13 +218,11 @@ p, h1, h2 { margin: 0; }
     radial-gradient(ellipse at 50% 40%,transparent 48%,#100c1940 100%);
 }
 .speech {
-  position: absolute;
-  left: 50%;
-  top: clamp(12px,4vh,30px);
-  transform: translateX(-50%);
+  position: relative;
   width: max-content;
-  max-width: min(530px,91%);
+  max-width: min(530px,94%);
   min-width: 156px;
+  margin: 0 auto 16px;
   border-radius: 16px;
   padding: 12px 19px;
   background: #faeee7;
@@ -232,6 +230,7 @@ p, h1, h2 { margin: 0; }
   font-size: clamp(.98rem,2vw,1.14rem);
   line-height: 1.38;
   text-align: center;
+  overflow-wrap: anywhere;
   box-shadow: 0 9px 28px #130a1a55;
   z-index: 1;
 }
@@ -251,16 +250,20 @@ p, h1, h2 { margin: 0; }
 .speech p { position: relative; }
 .speech.is-updated { animation: speech-enter 220ms ease-out both; }
 @keyframes speech-enter {
-  from { opacity: .25; transform: translate(-50%,-5px); }
-  to { opacity: 1; transform: translate(-50%,0); }
+  from { opacity: .25; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
+.scene-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+  margin-top: 9px;
+}
 .aura-badge {
-  position: absolute;
-  left: 15px;
-  bottom: 14px;
   width: max-content;
-  max-width: calc(100% - 30px);
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -322,13 +325,7 @@ p, h1, h2 { margin: 0; }
 .secondary:hover { border-color:#c49ca7; background:#3a2c46; }
 .primary:active, .secondary:active { transform: translateY(1px); }
 .dialogue { margin-top: 12px; }
-.dialogue-head {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  margin-bottom: 9px;
-}
-.turns { min-width: 122px; align-self: center; }
+.turns { min-width: 122px; margin-inline-start: auto; }
 .turn-label {
   display: block;
   text-align: right;
@@ -395,10 +392,9 @@ p, h1, h2 { margin: 0; }
   .session-button { min-height: 44px; padding: 5px 6px; gap: 5px; font-size: .75rem; }
   .session-number { min-width: 17px; height: 17px; font-size: .67rem; }
   .scene { height: clamp(225px,39svh,352px); border-radius: 13px; }
-  .speech { padding: 8px 12px; top: 11px; }
-  .aura-badge { bottom: 8px; left: 9px; font-size: .78rem; padding: 5px 8px; }
+  .speech { padding: 8px 12px; }
+  .aura-badge { font-size: .78rem; padding: 5px 8px; }
   .dialogue { margin-top: 9px; }
-  .dialogue-head { margin-bottom: 7px; }
   .turns { min-width: 105px; }
   .turn-label { font-size: .75rem; }
   .meter i { width: 6px; }

@@ -29,6 +29,10 @@
 
     <p class="last-question" id="last-question" hidden></p>
 
+    <div class="speech" id="speech" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden>
+      <p id="patient-line"></p>
+    </div>
+
     <section class="scene" id="scene" aria-label="Кабинет Елены от первого лица">
       <div class="room" id="room" aria-hidden="true">
         <div class="room-photo">
@@ -40,14 +44,18 @@
         <div class="room-animation" hidden></div>
       </div>
       <div class="vignette" aria-hidden="true"></div>
-      <div class="speech" id="speech" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden>
-        <p id="patient-line"></p>
-      </div>
+    </section>
+
+    <div class="scene-status" id="scene-status" hidden>
       <div class="aura-badge" id="aura-badge" hidden>
         <span class="aura-swatches" id="aura-swatches" aria-hidden="true"></span>
         <span id="aura-label"></span>
       </div>
-    </section>
+      <div class="turns" id="turns" hidden>
+        <div class="turn-label" id="turn-label">Вопрос 1 из 10</div>
+        <div class="meter" id="meter" role="progressbar" aria-label="Задано вопросов" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"></div>
+      </div>
+    </div>
 
     <section class="welcome panel" id="welcome" aria-labelledby="welcome-title">
       <div>
@@ -59,12 +67,6 @@
     </section>
 
     <section class="dialogue" id="dialogue" aria-label="Вопросы Елены" hidden>
-      <div class="dialogue-head">
-        <div class="turns">
-          <div class="turn-label" id="turn-label">Вопрос 1 из 10</div>
-          <div class="meter" id="meter" role="progressbar" aria-label="Задано вопросов" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"></div>
-        </div>
-      </div>
       <div class="choices" id="choices" aria-label="Выберите следующий вопрос"></div>
       <div class="pause panel" id="pause" hidden>
         <p>Он обнимает сердце. В кабинете тихо.</p>

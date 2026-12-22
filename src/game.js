@@ -9,7 +9,9 @@ const levelBar = byId("sessions");
 const lastQuestion = byId("last-question");
 const speech = byId("speech");
 const choices = byId("choices");
+const sceneStatus = byId("scene-status");
 const auraBadge = byId("aura-badge");
+const turns = byId("turns");
 const pausePanel = byId("pause");
 const sceneRoom = createRoom(byId("room"));
 const saveKey = "poka-nebo-svetleet-completed-v1";
@@ -82,7 +84,10 @@ function updateNavigation() {
 function show(name) {
   screen = name;
   for (const [key,section] of Object.entries(sections)) section.hidden = name !== key;
-  lastQuestion.hidden = name !== "dialogue" && name !== "result";
+  const showingReply = name === "dialogue" || name === "result";
+  lastQuestion.hidden = !showingReply;
+  sceneStatus.hidden = !showingReply;
+  turns.hidden = name !== "dialogue";
 }
 
 function selectSession(index, { showGreeting = false } = {}) {
