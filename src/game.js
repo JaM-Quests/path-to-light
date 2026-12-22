@@ -1,4 +1,5 @@
 const byId = id => document.getElementById(id);
+const game = byId("game");
 const sections = {
   welcome: byId("welcome"),
   dialogue: byId("dialogue"),
@@ -83,6 +84,7 @@ function updateNavigation() {
 
 function show(name) {
   screen = name;
+  game.dataset.screen = name;
   for (const [key,section] of Object.entries(sections)) section.hidden = name !== key;
   const showingReply = name === "dialogue" || name === "result";
   lastQuestion.hidden = !showingReply;
