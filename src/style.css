@@ -63,6 +63,12 @@ p, h1, h2 { margin: 0; }
   background: linear-gradient(170deg, transparent 39%, #d7a981 42% 63%, #e8c99a 65% 77%, #f6d29a 80%);
   box-shadow: 0 0 19px #eaba7130;
 }
+.game-version {
+  color: var(--muted);
+  font: 500 .75rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
 .legend { position: relative; z-index: 4; flex: 0 0 auto; }
 .legend summary {
   list-style: none;

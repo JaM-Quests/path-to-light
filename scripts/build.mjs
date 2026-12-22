@@ -13,8 +13,9 @@ const entries = {
   GAME: "src/game.js"
 };
 
-const [template, license, bundle, sources] = await Promise.all([
+const [template, packageJson, license, bundle, sources] = await Promise.all([
   read("src/page.html"),
+  read("package.json"),
   read("node_modules/three/LICENSE"),
   build({
     entryPoints: [new URL("src/three-runtime.js", root).pathname],
@@ -28,8 +29,10 @@ const [template, license, bundle, sources] = await Promise.all([
   Promise.all(Object.entries(entries).map(async ([name, file]) => [name, await read(file)]))
 ]);
 
+const { version } = JSON.parse(packageJson);
 const replacements = new Map([
   ...sources,
+  ["VERSION", version],
   ["VENDOR", "/*\n" + license + "\n*/\n" + bundle.outputFiles[0].text]
 ]);
 
