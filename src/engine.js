@@ -8,6 +8,7 @@ function sessionStart(session) {
     status: "playing",
     used: 1,
     step: 0,
+    askedDetours: [],
     question: GAME.openingQuestion,
     answer: session.opening,
     aura: auraColors(session.openingAura),
@@ -22,12 +23,15 @@ function optionsFor(run) {
   return [
     { question: beat.serious[0], answer: beat.serious[1], advances: true },
     { question: beat.gentle[0], answer: beat.gentle[1], advances: true },
-    ...beat.detours.map(([question, answer]) => ({ question, answer, advances: false }))
+    ...beat.detours
+      .filter(([question]) => !run.askedDetours.includes(question))
+      .map(([question, answer]) => ({ question, answer, advances: false }))
   ];
 }
 
 function answerQuestion(run, option) {
-  if (run.status !== "playing" || run.pause || !option || run.used >= GAME.questionLimit) return run;
+  if (run.status !== "playing" || run.pause || !option || run.used >= GAME.questionLimit
+      || run.askedDetours.includes(option.question)) return run;
   const beat = run.session.beats[run.step];
   const used = run.used + 1;
   const step = run.step + (option.advances ? 1 : 0);
@@ -38,6 +42,7 @@ function answerQuestion(run, option) {
     ...run,
     used,
     step,
+    askedDetours: option.advances ? [] : [...run.askedDetours, option.question],
     status,
     question: option.question,
     answer: option.answer,

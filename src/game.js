@@ -6,6 +6,7 @@ const sections = {
   letter: byId("letter")
 };
 const levelBar = byId("sessions");
+const lastQuestion = byId("last-question");
 const speech = byId("speech");
 const choices = byId("choices");
 const auraBadge = byId("aura-badge");
@@ -82,6 +83,7 @@ function updateNavigation() {
 function show(name) {
   screen = name;
   for (const [key,section] of Object.entries(sections)) section.hidden = name !== key;
+  lastQuestion.hidden = name !== "dialogue" && name !== "result";
 }
 
 function selectSession(index) {
@@ -104,6 +106,7 @@ function selectSession(index) {
 }
 
 function updateScene() {
+  lastQuestion.textContent = "Елена · «" + run.question + "»";
   byId("patient-line").textContent = run.answer;
   speech.classList.remove("is-updated");
   speech.hidden = false;
@@ -134,7 +137,6 @@ function updateScene() {
 }
 
 function updateMeter() {
-  byId("last-question").textContent = "Елена · «" + run.question + "»";
   byId("turn-label").textContent = "Вопрос " + run.used + " из " + GAME.questionLimit;
   const meter = byId("meter");
   meter.replaceChildren();

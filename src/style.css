@@ -154,6 +154,16 @@ p, h1, h2 { margin: 0; }
 }
 .session-button[data-complete="true"] .session-number { color: #9cdecd; }
 
+.last-question {
+  margin-bottom: 10px;
+  padding-left: 10px;
+  border-left: 3px solid #a47791;
+  color: #f1e2e8;
+  font-size: clamp(1.05rem, 2.55vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
 .scene {
   position: relative;
   height: clamp(310px, 50vh, 500px);
@@ -277,19 +287,10 @@ p, h1, h2 { margin: 0; }
 .primary:active, .secondary:active { transform: translateY(1px); }
 .dialogue { margin-top: 12px; }
 .dialogue-head {
-  min-height: 41px;
   display: flex;
-  gap: 15px;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   margin-bottom: 9px;
-}
-.last-question {
-  color: #f1e2e8;
-  font-size: .94rem;
-  line-height: 1.34;
-  padding-left: 9px;
-  border-left: 2px solid #a47791;
 }
 .turns { min-width: 122px; align-self: center; }
 .turn-label {
@@ -359,8 +360,7 @@ p, h1, h2 { margin: 0; }
   .speech { padding: 8px 12px; top: 11px; }
   .aura-badge { bottom: 8px; left: 9px; font-size: .78rem; padding: 5px 8px; }
   .dialogue { margin-top: 9px; }
-  .dialogue-head { gap: 9px; min-height: 33px; margin-bottom: 7px; }
-  .last-question { font-size: .84rem; padding-left: 6px; }
+  .dialogue-head { margin-bottom: 7px; }
   .turns { min-width: 105px; }
   .turn-label { font-size: .75rem; }
   .meter i { width: 6px; }
